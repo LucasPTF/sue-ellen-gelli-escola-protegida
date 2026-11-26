@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+.page-audit/
+.reanimate/
+design-system/
+.DS_Store
+Thumbs.db
