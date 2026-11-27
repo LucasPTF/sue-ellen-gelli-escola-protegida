@@ -494,3 +494,14 @@ fs.mkdirSync(obrigadoDir, { recursive: true });
 fs.writeFileSync(path.join(obrigadoDir, 'index.html'), renderObrigadoPage(), 'utf8');
 
 console.log('Built static routes in dist/: /, /a1, /a2, /a3, /a4, /obrigado');
+
+const deliveryPages = [
+  { route: 'materiais-31bc0911988a3539ebbbb71170d479f7', file: 'materiais.html' },
+  { route: 'tutorial-dominio-d94b9b7523124ea5b73684c5dc774dd2', file: 'tutorial-dominio.html' },
+];
+
+for (const page of deliveryPages) {
+  const destination = path.join(DIST, page.route);
+  fs.mkdirSync(destination, { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'src', 'delivery', page.file), path.join(destination, 'index.html'));
+}
