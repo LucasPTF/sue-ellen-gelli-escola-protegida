@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SHARED_COPY, SOURCE_META, VERSIONS } from './src/content.mjs';
@@ -5,6 +6,7 @@ import { SHARED_COPY, SOURCE_META, VERSIONS } from './src/content.mjs';
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const SRC_ASSETS = path.join(ROOT, 'src', 'assets');
+const STYLE_REVISION = createHash('sha256').update(fs.readFileSync(path.join(SRC_ASSETS, 'styles.css'))).digest('hex').slice(0, 12);
 
 const esc = s => String(s)
   .replace(/&/g, '&amp;')
@@ -36,7 +38,7 @@ function renderHead(title, description, canonicalPath) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/styles.css?v=${STYLE_REVISION}" />
   <script>document.documentElement.classList.add('js-motion');</script>
   <script src="/assets/config.js" defer></script>
   <script src="/assets/main.js" defer></script>
@@ -379,28 +381,10 @@ ${renderHeader()}
 
     <!-- Section 11: Um compromisso -->
     <section class="band band--navy" aria-labelledby="sec11-heading">
-      <div class="container commitment-grid">
-        <div>
-          <div class="section-head__rule" aria-hidden="true"></div>
-          <h2 id="sec11-heading" class="section-title" data-copy-id="sec11-title" data-word-reveal="section">${esc(SHARED_COPY.sec11Title)}</h2>
-          <p class="commitment-body" data-copy-id="sec11-body" data-enter>${esc(SHARED_COPY.sec11Body)}</p>
-        </div>
-
-        <div class="commitment-media" data-enter style="--enter-delay:100ms">
-          <div class="portrait-frame">
-            <div class="portrait-frame__inner">
-              <img
-                class="portrait-frame__img"
-                src="/assets/images/sue-ellen-editorial.jpg"
-                alt="Sue Ellen Gelli em mesa de escritório com caderno aberto"
-                width="896"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
+      <div class="container commitment-copy">
+        <div class="section-head__rule" aria-hidden="true"></div>
+        <h2 id="sec11-heading" class="section-title" data-copy-id="sec11-title" data-word-reveal="section">${esc(SHARED_COPY.sec11Title)}</h2>
+        <p class="commitment-body" data-copy-id="sec11-body" data-enter>${esc(SHARED_COPY.sec11Body)}</p>
       </div>
     </section>
 

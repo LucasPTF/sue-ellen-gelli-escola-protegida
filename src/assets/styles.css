@@ -1078,35 +1078,23 @@ button {
   color: var(--ink-muted);
 }
 
-/* Section 11: Um compromisso (Editorial manifesto with sunlit office portrait) */
-.commitment-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(2rem, 4.5vw, 4rem);
-  align-items: center;
+/* Section 11: Um compromisso */
+.commitment-copy {
+  max-width: 52rem;
+  text-align: center;
+}
+
+.commitment-copy .section-head__rule {
+  margin-inline: auto;
 }
 
 .commitment-body {
-  margin: 1.4rem 0 0;
+  margin: 1.4rem auto 0;
   font-family: var(--font-display);
   font-size: clamp(1.22rem, 2vw, 1.58rem);
   line-height: 1.56;
   color: var(--ink-on-dark);
-  max-width: 44ch;
-}
-
-.commitment-media {
-  width: min(100%, 360px);
-  margin-inline: auto;
-}
-
-.commitment-media .portrait-frame__inner {
-  aspect-ratio: 4 / 5;
-  max-height: 450px;
-}
-
-.commitment-media .portrait-frame__img {
-  object-position: 50% 18%;
+  max-width: 49ch;
 }
 
 /* Section 12: Duvidas frequentes (Accessible keyboard accordion) */
@@ -1329,7 +1317,7 @@ button {
   }
 
   .lots-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .folios-grid {
@@ -1342,10 +1330,6 @@ button {
 
   .fit-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .commitment-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
 
   .site-footer__inner {

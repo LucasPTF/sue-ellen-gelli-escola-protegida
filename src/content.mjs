@@ -139,16 +139,6 @@ export const SHARED_COPY = {
       current: false,
       kind: 'public',
     },
-    {
-      id: 'lot-3',
-      sourceId: 'sec6-lot-3',
-      label: '3º lote: R$ 57',
-      name: '3º lote',
-      priceText: 'R$ 57',
-      priceNumber: 57,
-      current: false,
-      kind: 'authorized-addition',
-    },
   ],
   sec6Details: 'Aula ao vivo, 1h30 de aula e 30 minutos de perguntas, gravação disponível por 72 horas. Data: 26/01/2027, às 19h30.',
   sec6Cta: 'Quero minha vaga por R$ 37',
@@ -172,7 +162,7 @@ export const SHARED_COPY = {
   sec8Title: 'Quem vai estar com você',
   sec8Paragraphs: [
     'Eu sou a Sue Ellen Gelli, advogada (OAB/SP) e mestre em Direito da Criança e do Adolescente.',
-    'Depois, foram mais de 15 anos como editora jurídica nas maiores editoras de Direito do país, cuidando de obras e conteúdos para quem aplica a lei no dia a dia. Tenho pós-graduação em Direitos Fundamentais pela Universidade de Coimbra e especialização em Compliance Antibullying.',
+    'Atuei por mais de 15 anos como editora jurídica nas maiores editoras de Direito do país, cuidando de obras e conteúdos para quem aplica a lei no dia a dia. Tenho pós-graduação em Direitos Fundamentais pela Universidade de Coimbra e especialização em Compliance Antibullying.',
     'Hoje eu ajudo escolas a transformar o cuidado que já existe em uma política que funciona na rotina e que pode ser mostrada. Com um olhar especial para a violência que ninguém vê, e para a criança que ainda está construindo quem ela é.',
   ],
 
